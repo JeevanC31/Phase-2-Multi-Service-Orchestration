@@ -1,17 +1,32 @@
-# Dockerized Flask API – Phase 1
+## Phase 2 – Multi-Service Orchestration
 
-## Description
-This project demonstrates basic Docker containerization by running a simple Flask API inside a Docker container.
+This phase extends the application using Docker Compose by adding a PostgreSQL database service.
 
-## Tech Stack
-- Python
-- Flask
-- Docker
+### Architecture
+- Flask Web Application
+- PostgreSQL Database
 
-## Setup Instructions
+### Features
+- Multi-container orchestration using Docker Compose
+- Environment variables for database configuration
+- Persistent database storage using Docker volumes
+- Inter-service communication between Flask and PostgreSQL
+- Service scaling using Docker Compose
 
-### Build Docker Image
+### Run Instructions
 ```bash
-docker build -t flask-api .
-docker run -d -p 5001:5000 flask-web-app
-http://localhost:5001
+```
+docker compose up --build
+Access:
+
+Home: http://localhost:5000
+
+About: http://localhost:5000/about
+
+Scaling Services
+docker compose up --scale web=2
+Runs multiple Flask containers behind Docker networking.
+
+ Cleanup
+docker compose down
+docker system prune -a

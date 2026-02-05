@@ -2,14 +2,41 @@
 <html>
 <head>
     <title>About Page</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            max-width: 700px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
-    <h1>About This Project</h1>
+    <div class="container">
+        <h1>About This Project</h1>
 
-    <p>
-        This is a simple Flask-based web application to show python api..
-    </p>
+        <p>
+            This is a simple Flask-based web application created to demonstrate
+            Docker multi-service orchestration.
+        </p>
 
-    <a href="/">Back to Home</a>
+       <p><strong>Total Visitors:</strong> {{ visits }}</p>
+<p><strong>Database Status:</strong> Connected</p>
+<p><strong>PostgreSQL Version:</strong></p>
+<p>{{ db_version }}</p>
+
+
+        <a href="/">Back to Home</a>
+    </div>
 </body>
 </html>
